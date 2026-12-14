@@ -14,6 +14,7 @@ public class Cinema {
 		System.out.println("Assegnati "+mioBotteghino.getSpettL()+ " a sinistra, "+mioBotteghino.getSpettC()+" al centro, "+mioBotteghino.getSpettR()+" a destra; totale "+mioBotteghino.getSpettatori()+" spettatori.");
 		
 		input.close();
+		System.exit(0);
 		
 	}
 

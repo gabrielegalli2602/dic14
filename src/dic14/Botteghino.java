@@ -23,19 +23,13 @@ public class Botteghino {
 		return spettL;
 	}
 
-
-
 	public int getSpettC() {
 		return spettC;
 	}
 
-
-
 	public int getSpettR() {
 		return spettR;
 	}
-
-
 
 	public int getSpettatori() {
 		return spettatori;
