@@ -83,15 +83,15 @@ public class BotteghinoAvanzato {
 	}
 	
 	public boolean setBiglietti() {
-		System.out.print("Inserire la quantità di biglietti da acquistare per nucleo familiare/comitiva [min: 1 - max: 30]: ");
+		System.out.print("Inserire la quantità di biglietti da acquistare per nucleo familiare/comitiva [min: 1 - max: 30] (inserire 0 per uscire dalla vendita): ");
 		biglietti = inputBott.nextInt();
 		
 		if (biglietti==0) {
 			return false;
 		}
 		
-		while(biglietti<MIN_BIGLIETTI || biglietti>MAX_BIGLIETTI) {
-			System.out.print("Attenzione! Il numero di biglietti che si stà tentando di acquistare non rientra nel range richiesto. Si prega di acquistarne una quantità valida [min: 1 - max: 30]: ");
+		while(biglietti != 0 && (biglietti<MIN_BIGLIETTI || biglietti>MAX_BIGLIETTI)) {
+			System.out.print("Attenzione! Il numero di biglietti che si sta tentando di acquistare non rientra nel range richiesto. Si prega di acquistarne una quantità valida [min: 1 - max: 30]: ");
 			biglietti = inputBott.nextInt();
 		}
 		
