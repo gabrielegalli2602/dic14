@@ -8,9 +8,12 @@ public class Cinema {
 		Scanner input = new Scanner(System.in);
 		Botteghino mioBotteghino = new Botteghino(input);
 		
-		mioBotteghino.setSpettatori();
+		mioBotteghino.chiediSpettatori();
 		mioBotteghino.popolaSala();
 		mioBotteghino.mostraSala();
+		
+		System.out.println();
+		System.out.println("Spettatori: "+mioBotteghino.getSpettatori()+", Capienza sala: "+mioBotteghino.getCapienza()+", Respinti: "+mioBotteghino.getRespinti());
 		System.out.println("Assegnati "+mioBotteghino.getSpettL()+ " a sinistra, "+mioBotteghino.getSpettC()+" al centro, "+mioBotteghino.getSpettR()+" a destra; totale "+mioBotteghino.getSpettatori()+" spettatori.");
 		
 		input.close();

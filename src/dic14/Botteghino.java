@@ -4,13 +4,10 @@ import java.util.ArrayList;
 
 public class Botteghino {
 	
-	private int spettatori;
+	private int spettatori, capienza=300, respinti, spettL, spettC, spettR;
 	private Scanner inputBott;
 	@SuppressWarnings("unchecked")
 	private ArrayList<Integer>[] sala = new ArrayList[3];
-	private int spettL;
-	private int spettC;
-	private int spettR;
 	
 	public Botteghino(Scanner input) {
 		inputBott = input;
@@ -30,19 +27,38 @@ public class Botteghino {
 	public int getSpettR() {
 		return spettR;
 	}
+	
+	public int getCapienza() {
+		return capienza;
+	}
+	
+	public int getRespinti() {
+		return respinti;
+	}
 
 	public int getSpettatori() {
 		return spettatori;
 	}
+	
+	private void setSpettatori() {
+		if(spettatori>capienza) {
+			respinti = spettatori-capienza;
+			spettatori = capienza;
+		}	else {
+				respinti = 0;
+			}
+	}
 
-	public void setSpettatori() {
-		System.out.println("Inserire un numero di spettatori totali, presenti in sala, [min:1 max:300]: ");
+	public void chiediSpettatori() {
+		System.out.println("Inserire un numero di spettatori totali [min:1]: ");
 		spettatori = inputBott.nextInt();
 		
-		while (spettatori<1 || spettatori>300) {
-			System.out.println("Numero di spettatori fornito al di fuori del range richiesto. Si prega di reinserire un numero valido:");
+		while (spettatori<1) {
+			System.out.println("Numero di spettatori fornito non valido. Si prega di reinserire un numero valido:");
 			spettatori = inputBott.nextInt();
 		}
+		
+		setSpettatori();
 	}
 	
 	public void popolaSala() {
