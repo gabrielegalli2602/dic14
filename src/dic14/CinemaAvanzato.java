@@ -13,7 +13,9 @@ public class CinemaAvanzato {
 		
 		while(!mioBotteghino.salaPiena()) {
 			System.out.println("Benvenuto/i nuovo cliente/i! La nostra sala ha capienza: "+mioBotteghino.getCapienza()+", al momento i posti disponibili sono: "+mioBotteghino.getDisponibili()+", al momento i posti occupati sono: "+mioBotteghino.getOccupati());
-			mioBotteghino.setBiglietti();
+			if (!mioBotteghino.setBiglietti()) {
+				break;
+			}
 			mioBotteghino.popolaSala();
 			System.out.println();
 			mioBotteghino.mostraSala();
@@ -22,7 +24,7 @@ public class CinemaAvanzato {
 			System.out.println();
 		}
 		
-		System.out.println("Ci dispiace, ma la sala è al completo! Vendita dei biglietti non più disponibile.");
+		System.out.println("Vendita dei biglietti terminata per la sala.");
 		
 		input.close();
 		System.exit(0);
